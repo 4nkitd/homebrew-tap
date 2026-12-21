@@ -1,34 +1,33 @@
 class RustdeskCli < Formula
   desc "Headless RustDesk client CLI (no GUI, no official binary)"
   homepage "https://github.com/4nkitd/rustdesk-cli"
-  version "0.2.0"
-  license "AGPL-3.0"
+  license "AGPL-3.0-only"
 
   on_macos do
     on_arm do
-      url "https://github.com/4nkitd/rustdesk-cli/releases/download/v0.2.0/rdcli-darwin-arm64"
-      sha256 "26667b5a97d04e2a75826f89e31933f9eda1fcdebd0486add84dcb32277975d6"
+      url "https://github.com/4nkitd/rustdesk-cli/releases/download/v0.3.0/rdcli-darwin-arm64"
+      sha256 "5eaa4b73b3aef895a8dc32442b60d0713aab84641394da670da3afa837e02aaa"
     end
     on_intel do
-      url "https://github.com/4nkitd/rustdesk-cli/releases/download/v0.2.0/rdcli-darwin-amd64"
-      sha256 "d6aba92ac00c1902d540298c9bfd62d62b0b998baf0cb9d80701bb5f0f2ee328"
+      url "https://github.com/4nkitd/rustdesk-cli/releases/download/v0.3.0/rdcli-darwin-amd64"
+      sha256 "07ac8906033439ebe1aea793a0293ed6fa5907e4f034e49af7c4a98d9e408cb4"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/4nkitd/rustdesk-cli/releases/download/v0.2.0/rdcli-linux-arm64"
-      sha256 "4549eb26eec98895a140763a8222b7ee2dd6f26af6e68ac5f84f6eef2f221878"
+      url "https://github.com/4nkitd/rustdesk-cli/releases/download/v0.3.0/rdcli-linux-arm64"
+      sha256 "356be607f4ca9c627f8563f5b0f5795c848920174156fe72a7cc4d091f97e43f"
     end
     on_intel do
-      url "https://github.com/4nkitd/rustdesk-cli/releases/download/v0.2.0/rdcli-linux-amd64"
-      sha256 "bb7378807a7dc120ce62ddc8c6363c7f99acf16d98f4b721e3c2d9f1180e66eb"
+      url "https://github.com/4nkitd/rustdesk-cli/releases/download/v0.3.0/rdcli-linux-amd64"
+      sha256 "4094c42108bd6caf50a5201a7d822392875ce1d80efcba05b6c778c0dcacf19f"
     end
   end
 
   resource "licenses" do
-    url "https://github.com/4nkitd/rustdesk-cli/releases/download/v0.2.0/rdcli-licenses.tar.gz"
-    sha256 "7cb037d8beb486a10591be6424f0e373b5ee3ea087461cf9aec296c5c4716878"
+    url "https://github.com/4nkitd/rustdesk-cli/releases/download/v0.3.0/rdcli-licenses.tar.gz"
+    sha256 "f63665b0f1d7fbb03e8759aabbfd550d12d8af597138a132ad68941e65e12074"
   end
 
   def install
@@ -38,12 +37,10 @@ class RustdeskCli < Formula
       else
         bin.install "rdcli-darwin-amd64" => "rdcli"
       end
+    elsif Hardware::CPU.arm?
+      bin.install "rdcli-linux-arm64" => "rdcli"
     else
-      if Hardware::CPU.arm?
-        bin.install "rdcli-linux-arm64" => "rdcli"
-      else
-        bin.install "rdcli-linux-amd64" => "rdcli"
-      end
+      bin.install "rdcli-linux-amd64" => "rdcli"
     end
     resource("licenses").stage do
       (pkgshare/"licenses").install Dir["*"]
@@ -52,6 +49,7 @@ class RustdeskCli < Formula
 
   test do
     assert_equal "rdcli v#{version}", shell_output("#{bin}/rdcli version").strip
+    assert_equal "rdcli v#{version}", shell_output("#{bin}/rdcli --version").strip
     assert_path_exists pkgshare/"licenses/THIRD_PARTY_NOTICES.md"
   end
 end
