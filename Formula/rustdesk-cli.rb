@@ -5,29 +5,29 @@ class RustdeskCli < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/4nkitd/rustdesk-cli/releases/download/v0.3.0/rdcli-darwin-arm64"
-      sha256 "5eaa4b73b3aef895a8dc32442b60d0713aab84641394da670da3afa837e02aaa"
+      url "https://github.com/4nkitd/rustdesk-cli/releases/download/v0.4.0/rdcli-darwin-arm64"
+      sha256 "9e1a471729e979d23d7cf89b22dbdaa7295986192a23fc8ffb3304b79def7383"
     end
     on_intel do
-      url "https://github.com/4nkitd/rustdesk-cli/releases/download/v0.3.0/rdcli-darwin-amd64"
-      sha256 "07ac8906033439ebe1aea793a0293ed6fa5907e4f034e49af7c4a98d9e408cb4"
+      url "https://github.com/4nkitd/rustdesk-cli/releases/download/v0.4.0/rdcli-darwin-amd64"
+      sha256 "913022c0b7a757f0835bf8d910c631086920d2d60504d0ab7b91ab59e115ccf7"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/4nkitd/rustdesk-cli/releases/download/v0.3.0/rdcli-linux-arm64"
-      sha256 "356be607f4ca9c627f8563f5b0f5795c848920174156fe72a7cc4d091f97e43f"
+      url "https://github.com/4nkitd/rustdesk-cli/releases/download/v0.4.0/rdcli-linux-arm64"
+      sha256 "d61a18345a0a3c06c55b4dbdd02ba5b9983353c9a33b47cd38976121ee040fa0"
     end
     on_intel do
-      url "https://github.com/4nkitd/rustdesk-cli/releases/download/v0.3.0/rdcli-linux-amd64"
-      sha256 "4094c42108bd6caf50a5201a7d822392875ce1d80efcba05b6c778c0dcacf19f"
+      url "https://github.com/4nkitd/rustdesk-cli/releases/download/v0.4.0/rdcli-linux-amd64"
+      sha256 "f593346590eb472abbce8493772e3afb30bfdca483105197f705ac5cbfc1524f"
     end
   end
 
   resource "licenses" do
-    url "https://github.com/4nkitd/rustdesk-cli/releases/download/v0.3.0/rdcli-licenses.tar.gz"
-    sha256 "f63665b0f1d7fbb03e8759aabbfd550d12d8af597138a132ad68941e65e12074"
+    url "https://github.com/4nkitd/rustdesk-cli/releases/download/v0.4.0/rdcli-licenses.tar.gz"
+    sha256 "8580d53a4c552b463ad3111ea24819cd9d3a0ca1534a7b2be6dacd0cb96de3db"
   end
 
   def install
