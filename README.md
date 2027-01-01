@@ -21,6 +21,7 @@ brew tap 4nkitd/tap
 | **koko** | `brew install 4nkitd/tap/koko` | High-Performance Standalone Text-To-Speech CLI for macOS (Zero Python) |
 | **headroom** | `brew install 4nkitd/tap/headroom` | macOS Menu Bar AI Subscription Usage Tracker |
 | **rustdesk-cli** | `brew install 4nkitd/tap/rustdesk-cli` | Headless RustDesk client CLI |
+| **openconnect-cli** | `brew install 4nkitd/tap/openconnect-cli` | OpenConnect tunnel agent and USB preview diagnostics. Run `openconnect-cli` to avoid conflicts with the VPN client. |
 
 ### Drivers (`Formula`)
 
